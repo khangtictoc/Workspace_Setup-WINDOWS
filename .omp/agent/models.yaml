@@ -1,0 +1,9 @@
+# Set REMOTE_DEEPSEEK_MAIN_API_KEY in the environment before running omp.
+
+providers:
+  remote-deepseek-main:
+    baseUrl: https://api.deepseek.com/anthropic
+    api: anthropic-completions
+    apiKey: REMOTE_DEEPSEEK_MAIN_API_KEY
+    models:
+      - id: deepseek-v4-pro
