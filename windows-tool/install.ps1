@@ -63,14 +63,7 @@ function Main {
     }
 
     Write-Host ""
-    Write-Host "=== Configuring PowerShell and Oh My Posh ===" -ForegroundColor Cyan
-    & (Join-Path $scriptDirectory "configure-powershell.ps1")
-    if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
-        throw "PowerShell configuration returned exit code $LASTEXITCODE."
-    }
-
-    Write-Host ""
-    Write-Host "Windows tools setup completed. Restart PowerShell to load profile changes." -ForegroundColor Green
+    Write-Host "Windows tools setup completed." -ForegroundColor Green
 }
 
 try {

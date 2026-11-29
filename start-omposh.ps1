@@ -1,7 +1,7 @@
 #requires -Version 5.1
 
 $ErrorActionPreference = "Stop"
-$toolsDirectory = Join-Path $PSScriptRoot "tools"
+$toolsDirectory = Join-Path $PSScriptRoot "windows-tool\tools"
 . (Join-Path $toolsDirectory "common.ps1")
 
 function Install-PowerShellModule {
@@ -72,8 +72,14 @@ function Set-PowerShellProfile {
         "Import-Module PSReadLine"
         "Set-PSReadLineOption -PredictionSource History -PredictionViewStyle ListView"
         "Set-PSReadLineOption -Colors @{ Command = 'Yellow'; Parameter = 'Gray'; String = 'DarkCyan'; Operator = 'Magenta'; Variable = 'Green'; Number = 'White'; Type = 'Gray'; Comment = 'DarkGreen' }"
-        "Import-Module PSFzf"
-        "Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'"
+        "`$fzfInstallDirectory = Join-Path `$env:ProgramFiles 'fzf\bin'"
+        "if (-not (Get-Command fzf.exe -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path `$fzfInstallDirectory 'fzf.exe'))) { `$env:Path = `"`$fzfInstallDirectory;`$env:Path`" }"
+        "if (Get-Command fzf.exe -ErrorAction SilentlyContinue) {"
+        "    if (Get-Module -ListAvailable -Name PSFzf) {"
+        "        Import-Module PSFzf"
+        "        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'"
+        "    } else { Write-Warning 'fzf is installed, but PSFzf is not. Run start-omposh.ps1 to install it.' }"
+        "} else { Write-Warning 'fzf.exe is not available in PATH; PSFzf key bindings were skipped.' }"
         "if (Get-Command kubectl -ErrorAction SilentlyContinue) { kubectl completion powershell | Out-String | Invoke-Expression }"
         "if (Get-Command helm -ErrorAction SilentlyContinue) { helm completion powershell | Out-String | Invoke-Expression }"
     )
@@ -130,6 +136,8 @@ function Set-PowerShellProfile {
 }
 
 try {
+    Update-ProcessPath
+
     if (-not (Get-Command oh-my-posh.exe -ErrorAction SilentlyContinue)) {
         Install-WinGetPackage -PackageId "JanDeDobbeleer.OhMyPosh" -Name "Oh My Posh"
     }
@@ -143,6 +151,7 @@ try {
     else {
         Write-Host "fzf is already installed."
     }
+    Update-ProcessPath
 
     Install-PowerShellModule -Name "PSReadLine" -MinimumVersion ([version]"2.2.0")
     Install-PowerShellModule -Name "PSFzf" -MinimumVersion ([version]"2.0.0")

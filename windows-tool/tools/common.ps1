@@ -16,6 +16,8 @@ function Get-WinGetPackageVersion {
         "OpenJS.NodeJS.LTS"   = "NODEJS"
         "Hashicorp.Terraform" = "TERRAFORM"
         "Gruntwork.Terragrunt" = "TERRAGRUNT"
+        "JanDeDobbeleer.OhMyPosh" = "OH_MY_POSH"
+        "junegunn.fzf"           = "FZF"
     }
 
     if (-not $versionKeys.ContainsKey($PackageId)) {
