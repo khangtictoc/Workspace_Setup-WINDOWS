@@ -1,0 +1,10 @@
+# Leave a value empty to install the latest version.
+AWS_CLI=""
+AZ_CLI=""
+GIT=""
+HELM=""
+K9S=""
+KUBECTL=""
+NODEJS=""
+TERRAFORM=""
+TERRAGRUNT=""
