@@ -30,7 +30,7 @@ function Copy-ModelConfiguration {
 }
 
 function Main {
-    Write-Host "=== Start AI Agent Set up ==="
+    Write-Host "=== Start AI Agent Set up ===" -ForegroundColor Cyan
 
     $source = Join-Path $PSScriptRoot ".omp\agent\models.yaml"
     $destination = Join-Path $HOME ".omp\agent\models.yml"

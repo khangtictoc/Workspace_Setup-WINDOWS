@@ -1,11 +1,12 @@
 #requires -Version 5.1
 
 $ErrorActionPreference = "Stop"
-$scriptDirectory = $PSScriptRoot
+$toolScriptsDirectory = Join-Path $PSScriptRoot "windows-tool\tools"
 
 $TOOLS = @(
     "aws_cli"
     "az_cli"
+    "az_cli_extension"
     "git"
     "helm"
     "k9s"
@@ -20,6 +21,7 @@ $TOOLS = @(
 $toolScripts = @{
     aws_cli        = "install_aws_cli.ps1"
     az_cli         = "install_az_cli.ps1"
+    az_cli_extension = "install_az_cli_extension.ps1"
     git            = "install_git.ps1"
     helm           = "install_helm.ps1"
     k9s            = "install_k9s.ps1"
@@ -49,7 +51,7 @@ function Main {
             throw "Unknown tool '$tool'. Check the TOOLS array."
         }
 
-        $toolScript = Join-Path (Join-Path $scriptDirectory "tools") $toolScripts[$tool]
+        $toolScript = Join-Path $toolScriptsDirectory $toolScripts[$tool]
         if (-not (Test-Path -LiteralPath $toolScript -PathType Leaf)) {
             throw "Installer script was not found for '$tool': $toolScript"
         }

@@ -3,9 +3,15 @@
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "common.ps1")
 
+$KUBECTL_PLUGINS = @(
+    "tree"
+    "view-secret"
+    "node-shell"
+)
+
 $kubectl = Get-Command kubectl.exe -ErrorAction SilentlyContinue
 if (-not $kubectl) {
-    throw "kubectl is required before installing kubectl plugins. Select 'kubectl' in the TOOLS array or install it first."
+    throw "'kubectl' is required before installing kubectl plugins."
 }
 
 $architecture = $env:PROCESSOR_ARCHITECTURE
@@ -59,10 +65,34 @@ else {
 Add-UserPathEntry -Path $krewBin
 Update-ProcessPath
 
-Write-Host "Installing kubectl plugins: tree, view-secret, node-shell..."
-& $kubectl.Source krew install tree view-secret node-shell
+$installedPluginsOutput = & $kubectl.Source krew list
 if ($LASTEXITCODE -ne 0) {
-    throw "Krew failed to install one or more kubectl plugins (exit code $LASTEXITCODE)."
+    throw "Failed to list installed kubectl plugins (exit code $LASTEXITCODE)."
 }
 
-Write-Host "kubectl plugins installed." -ForegroundColor Green
+$installedPlugins = @{}
+foreach ($line in $installedPluginsOutput) {
+    $pluginName = ($line -split '\s+', 2)[0]
+    if ($pluginName -and $pluginName -notmatch '^(NAME|PLUGIN)$') {
+        $installedPlugins[$pluginName] = $true
+    }
+}
+
+foreach ($plugin in $KUBECTL_PLUGINS) {
+    if ([string]::IsNullOrWhiteSpace($plugin)) {
+        continue
+    }
+
+    if ($installedPlugins.ContainsKey($plugin)) {
+        Write-Host "kubectl plugin '$plugin' is already installed; skipping." -ForegroundColor Yellow
+        continue
+    }
+
+    Write-Host "Installing kubectl plugin '$plugin'..."
+    & $kubectl.Source krew install $plugin
+    if ($LASTEXITCODE -ne 0) {
+        throw "Krew failed to install kubectl plugin '$plugin' (exit code $LASTEXITCODE)."
+    }
+
+    Write-Host "Installed kubectl plugin '$plugin'." -ForegroundColor Green
+}
