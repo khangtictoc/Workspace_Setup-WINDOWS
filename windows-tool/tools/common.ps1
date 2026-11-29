@@ -103,6 +103,13 @@ function Install-WinGetPackage {
     & $winget.Source @wingetArguments
 
     if ($LASTEXITCODE -ne 0) {
+        if ($LASTEXITCODE -eq -1978335189) {
+            Update-ProcessPath
+            Write-Warning "$Name is already installed. No available upgrade."
+            $global:LASTEXITCODE = 0
+            return
+        }
+
         throw "winget failed to install $Name (package '$PackageId', exit code $LASTEXITCODE)."
     }
 

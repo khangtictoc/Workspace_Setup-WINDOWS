@@ -2,7 +2,7 @@
 
 Run `..\start-tools.ps1` with Windows PowerShell 5.1. Edit the `$TOOLS` array near the top of that root-level script to choose which tools to install. Each tool has a corresponding script in `tools\`.
 
-The setup uses winget for AWS CLI, Azure CLI, Git, Helm, k9s, kubectl, Node.js LTS, Terraform, and Terragrunt. Set a version for any of these in `tool_versions.txt`, for example `AWS_CLI="2.42.5"`. An empty value such as `AWS_CLI=""` installs the latest version. The shared winget helper reads this file, so the individual tool installers do not need version-specific edits. Winget can only install versions available in its configured source.
+The setup uses winget for AWS CLI, Azure CLI, Git, Helm, k9s, kubectl, Node.js LTS, Terraform, and Terragrunt. Set a version for any of these in `tool_versions.txt`, for example `AWS_CLI="2.42.5"`. An empty value such as `AWS_CLI=""` installs the latest version. The shared winget helper reads this file, so the individual tool installers do not need version-specific edits. If winget detects a package but reports that no applicable upgrade is available, the setup warns and keeps the existing installation; other winget errors still stop setup. Winget can only install versions available in its configured source.
 
 Azure CLI extensions are configured separately in `tools\install_az_cli_extension.ps1` using the `$AZ_CLI_EXTENSIONS` array. The installer skips extensions that are already installed. Select both `az_cli` and `az_cli_extension` in `$TOOLS` to install Azure CLI and its configured extensions.
 
