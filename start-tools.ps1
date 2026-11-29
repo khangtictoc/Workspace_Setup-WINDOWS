@@ -33,6 +33,17 @@ $toolScripts = @{
     velero_cli     = "install_velero_cli.ps1"
 }
 
+function Test-IsAdministrator {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    try {
+        $principal = New-Object Security.Principal.WindowsPrincipal($identity)
+        return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    }
+    finally {
+        $identity.Dispose()
+    }
+}
+
 function Main {
     Write-Host "=== Start Windows Tools Setup ===" -ForegroundColor Cyan
     Write-Host ""
@@ -58,9 +69,54 @@ function Main {
 
         Write-Host ""
         Write-Host "=== Installing $tool ===" -ForegroundColor Cyan
-        & $toolScript
-        if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
-            throw "Installer for '$tool' returned exit code $LASTEXITCODE."
+
+        if ($tool -eq "kubectl_plugins" -and -not (Test-IsAdministrator)) {
+            Write-Host "Krew requires symlink privileges on Windows. Requesting elevation for kubectl plugins only." -ForegroundColor Yellow
+            $powerShell = Join-Path $PSHOME "powershell.exe"
+            $logPath = Join-Path $env:TEMP ("kubectl-plugins-" + [guid]::NewGuid().ToString("N") + ".log")
+            $toolScriptArgument = $toolScript.Replace("'", "''")
+            $logPathArgument = $logPath.Replace("'", "''")
+            $command = @(
+                "`$ErrorActionPreference = 'Continue'"
+                "Start-Transcript -LiteralPath '$logPathArgument' -Force | Out-Null"
+                "`$installerExitCode = 0"
+                "try { & '$toolScriptArgument'; if (`$LASTEXITCODE -ne 0) { `$installerExitCode = `$LASTEXITCODE } }"
+                "catch { Write-Error (`$_ | Out-String); `$installerExitCode = 1 }"
+                "finally { Stop-Transcript | Out-Null }"
+                "exit `$installerExitCode"
+            ) -join "; "
+            $encodedCommand = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            $arguments = "-NoLogo -NoProfile -ExecutionPolicy Bypass -EncodedCommand $encodedCommand"
+
+            try {
+                $elevatedProcess = Start-Process `
+                    -FilePath $powerShell `
+                    -ArgumentList $arguments `
+                    -Verb RunAs `
+                    -Wait `
+                    -PassThru `
+                    -ErrorAction Stop
+            }
+            catch {
+                throw "Could not start the elevated kubectl plugin installer. Approve the UAC prompt. Details: $($_.Exception.Message)"
+            }
+
+            if (Test-Path -LiteralPath $logPath -PathType Leaf) {
+                Get-Content -LiteralPath $logPath | ForEach-Object { Write-Host $_ }
+            }
+
+            if ($elevatedProcess.ExitCode -ne 0) {
+                throw "Elevated kubectl plugin installer returned exit code $($elevatedProcess.ExitCode). Captured output is above and remains in '$logPath'."
+            }
+
+            Remove-Item -LiteralPath $logPath -Force -ErrorAction SilentlyContinue
+            $global:LASTEXITCODE = 0
+        }
+        else {
+            & $toolScript
+            if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
+                throw "Installer for '$tool' returned exit code $LASTEXITCODE."
+            }
         }
     }
 
