@@ -78,13 +78,23 @@ function Main {
             $logPathArgument = $logPath.Replace("'", "''")
             $command = @(
                 "`$ErrorActionPreference = 'Continue'"
-                "Start-Transcript -LiteralPath '$logPathArgument' -Force | Out-Null"
+                "`$transcriptStarted = `$false"
                 "`$installerExitCode = 0"
-                "try { & '$toolScriptArgument'; if (`$LASTEXITCODE -ne 0) { `$installerExitCode = `$LASTEXITCODE } }"
-                "catch { Write-Error (`$_ | Out-String); `$installerExitCode = 1 }"
-                "finally { Stop-Transcript | Out-Null }"
+                "try {"
+                "    Start-Transcript -Path '$logPathArgument' -Force | Out-Null"
+                "    `$transcriptStarted = `$true"
+                "    & '$toolScriptArgument'"
+                "    if (`$LASTEXITCODE -ne 0) { `$installerExitCode = `$LASTEXITCODE }"
+                "}"
+                "catch {"
+                "    Write-Error (`$_ | Out-String)"
+                "    `$installerExitCode = 1"
+                "}"
+                "finally {"
+                "    if (`$transcriptStarted) { Stop-Transcript | Out-Null }"
+                "}"
                 "exit `$installerExitCode"
-            ) -join "; "
+            ) -join [Environment]::NewLine
             $encodedCommand = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
             $arguments = "-NoLogo -NoProfile -ExecutionPolicy Bypass -EncodedCommand $encodedCommand"
 

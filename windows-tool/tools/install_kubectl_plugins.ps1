@@ -6,7 +6,6 @@ $ErrorActionPreference = "Stop"
 $KUBECTL_PLUGINS = @(
     "tree"
     "view-secret"
-    "node-shell"
 )
 
 $kubectl = Get-Command kubectl.exe -ErrorAction SilentlyContinue
