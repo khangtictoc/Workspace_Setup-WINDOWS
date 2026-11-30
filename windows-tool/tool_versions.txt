@@ -2,6 +2,7 @@
 AWS_CLI=""
 AZ_CLI=""
 GIT=""
+GH_CLI=""
 HELM=""
 K9S=""
 KUBECTL=""

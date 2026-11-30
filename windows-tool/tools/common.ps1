@@ -10,6 +10,7 @@ function Get-WinGetPackageVersion {
         "Amazon.AWSCLI"       = "AWS_CLI"
         "Microsoft.AzureCLI"  = "AZ_CLI"
         "Git.Git"             = "GIT"
+        "GitHub.cli"          = "GH_CLI"
         "Helm.Helm"           = "HELM"
         "Derailed.k9s"        = "K9S"
         "Kubernetes.kubectl"  = "KUBECTL"

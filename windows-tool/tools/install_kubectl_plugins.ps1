@@ -10,7 +10,7 @@ $KUBECTL_PLUGINS = @(
 
 $kubectl = Get-Command kubectl.exe -ErrorAction SilentlyContinue
 if (-not $kubectl) {
-    throw "'kubectl' is required before installing kubectl plugins."
+    throw "kubectl was not found. Install 'kubectl' first."
 }
 
 $architecture = $env:PROCESSOR_ARCHITECTURE

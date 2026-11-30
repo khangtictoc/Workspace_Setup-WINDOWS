@@ -8,7 +8,7 @@ $AZ_CLI_EXTENSIONS = @(
 
 $az = Get-Command az -ErrorAction SilentlyContinue
 if (-not $az) {
-    throw "Azure CLI was not found. Install az_cli before az_cli_extension."
+    throw "Azure CLI was not found. Install 'az' first."
 }
 
 $installedExtensionsJson = & $az.Source extension list --output json
