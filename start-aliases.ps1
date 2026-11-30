@@ -1,12 +1,33 @@
 #requires -Version 5.1
 
-param(
-    [string]$AliasRoot = (Join-Path `
-        (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) `
-        "1.1 Productive Workspace\linux\alias")
-)
-
 $ErrorActionPreference = "Stop"
+
+$AliasSources = @(
+    @{
+        Name = ".kubectl_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/kubernetes/kubectl-aliases/.kubectl_aliases"
+    }
+    @{
+        Name = ".helm_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/kubernetes/helm-aliases/.helm_aliases"
+    }
+    @{
+        Name = ".docker_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/kubernetes/docker/.docker_aliases"
+    }
+    @{
+        Name = ".terraform_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/iac/terraform/.terraform_aliases"
+    }
+    @{
+        Name = ".vagrant_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/iac/vagrant/.vagrant_aliases"
+    }
+    @{
+        Name = ".git_aliases"
+        Url  = "https://raw.githubusercontent.com/khangtictoc/Productive-Workspace-Set-Up/main/linux/alias/git/.git_aliases"
+    }
+)
 
 function Convert-ShellAliasToCommand {
     param(
@@ -35,6 +56,30 @@ function Convert-ShellAliasToCommand {
     }
 
     return ,$tokens
+}
+
+function Get-RemoteAliasFiles {
+    [Net.ServicePointManager]::SecurityProtocol =
+        [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+    foreach ($source in $AliasSources) {
+        Write-Host "Reading $($source.Name) from GitHub..."
+        $response = Invoke-WebRequest `
+            -Uri $source.Url `
+            -UseBasicParsing `
+            -TimeoutSec 30 `
+            -ErrorAction Stop
+        $content = [string]$response.Content
+
+        if ($content -notmatch '(?m)^\s*alias\s+[A-Za-z_][A-Za-z0-9_.-]*\s*=') {
+            throw "Content from '$($source.Url)' does not contain shell aliases."
+        }
+
+        [pscustomobject]@{
+            Name    = $source.Name
+            Content = $content
+        }
+    }
 }
 
 function Add-ProfileImportBlock {
@@ -89,20 +134,20 @@ function Add-ProfileImportBlock {
     )
 }
 
-if (-not (Test-Path -LiteralPath $AliasRoot -PathType Container)) {
-    throw "Alias source folder was not found: $AliasRoot"
-}
-
-$aliasFiles = @(
-    Get-ChildItem -LiteralPath $AliasRoot -File -Recurse |
-        Where-Object {
-            $_.Name.StartsWith(".") -and
-            $_.Name -notmatch '(\.fish|_fish)$'
-        } |
-        Sort-Object -Property FullName
-)
+$aliasFiles = @(Get-RemoteAliasFiles)
+Write-Host "Converting aliases from $($aliasFiles.Count) remote files..."
 
 $aliasMap = @{}
+$existingCommandNames = @{}
+$importedAliasNames = @{}
+foreach ($existingCommand in Get-Command -All) {
+    $existingCommandNames[$existingCommand.Name] = $true
+    if ($existingCommand.CommandType -eq "Alias" -and
+        $existingCommand.Definition -eq "Invoke-LinuxShellAlias") {
+        $importedAliasNames[$existingCommand.Name] = $true
+    }
+}
+
 $unsupportedCount = 0
 $duplicateCount = 0
 $conflictCount = 0
@@ -110,7 +155,7 @@ $unsupportedExamples = @()
 $conflictExamples = @()
 
 foreach ($file in $aliasFiles) {
-    foreach ($line in Get-Content -LiteralPath $file.FullName -ErrorAction Stop) {
+    foreach ($line in ($file.Content -split '\r?\n')) {
         if ($line -notmatch '^\s*alias\s+([A-Za-z_][A-Za-z0-9_.-]*)\s*=\s*(.*?)\s*$') {
             continue
         }
@@ -130,10 +175,8 @@ foreach ($file in $aliasFiles) {
             continue
         }
 
-        $existingCommand = Get-Command -Name $aliasName -ErrorAction SilentlyContinue
-        if ($existingCommand -and
-            -not ($existingCommand.CommandType -eq "Alias" -and
-                  $existingCommand.Definition -eq "Invoke-LinuxShellAlias")) {
+        if ($existingCommandNames.ContainsKey($aliasName) -and
+            -not $importedAliasNames.ContainsKey($aliasName)) {
             $conflictCount++
             if ($conflictExamples.Count -lt 8) {
                 $conflictExamples += $aliasName
@@ -146,7 +189,7 @@ foreach ($file in $aliasFiles) {
 }
 
 if ($aliasMap.Count -eq 0) {
-    throw "No compatible aliases were found under $AliasRoot."
+    throw "No compatible aliases were found in the configured remote alias files."
 }
 
 $profileDirectory = Split-Path -Parent $PROFILE.CurrentUserAllHosts
@@ -205,7 +248,8 @@ if ($parseErrors.Count -gt 0) {
 )
 Add-ProfileImportBlock -ImportScriptPath $importScriptPath
 
-Write-Host "Converted $($aliasMap.Count) aliases from $($aliasFiles.Count) shell alias files." -ForegroundColor Green
+Write-Host "Converted $($aliasMap.Count) aliases from $($aliasFiles.Count) remote shell alias files." -ForegroundColor Green
+Write-Host ""
 Write-Host "Skipped $unsupportedCount aliases with unsupported shell syntax or non-Windows commands; skipped $duplicateCount duplicates and $conflictCount PowerShell name conflicts."
 if ($unsupportedExamples.Count -gt 0) {
     Write-Host "Unsupported examples: $($unsupportedExamples -join ', ')"
@@ -213,4 +257,6 @@ if ($unsupportedExamples.Count -gt 0) {
 if ($conflictExamples.Count -gt 0) {
     Write-Host "PowerShell conflict examples: $($conflictExamples -join ', ')"
 }
-Write-Host "Fish files and shell functions were not imported. Restart PowerShell to load the aliases."
+
+Write-Host ""
+Write-Host "Restart PowerShell to load the aliases." -ForegroundColor Cyan
