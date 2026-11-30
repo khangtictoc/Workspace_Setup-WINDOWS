@@ -1,7 +1,7 @@
 #requires -Version 5.1
 
 $ErrorActionPreference = "Stop"
-$toolsDirectory = Join-Path $PSScriptRoot "windows-tool\tools"
+$toolsDirectory = Join-Path $PSScriptRoot "installation\tools"
 . (Join-Path $toolsDirectory "common.ps1")
 
 function Install-PowerShellModule {

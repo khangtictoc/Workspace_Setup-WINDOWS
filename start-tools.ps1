@@ -1,7 +1,7 @@
 #requires -Version 5.1
 
 $ErrorActionPreference = "Stop"
-$toolScriptsDirectory = Join-Path $PSScriptRoot "windows-tool\tools"
+$toolScriptsDirectory = Join-Path $PSScriptRoot "installation\tools"
 
 $TOOLS = @(
     "aws_cli"
