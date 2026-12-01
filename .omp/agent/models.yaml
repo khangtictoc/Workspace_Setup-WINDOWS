@@ -1,9 +1,13 @@
-# Set REMOTE_DEEPSEEK_MAIN_API_KEY in the environment before running omp.
+# Set up & apply environment variables before running omp. (1Password)
+# - REMOTE_DEEPSEEK_MAIN_API_KEY
+
+# Using with 'headroom' as proxy
+# For token savings
 
 providers:
   remote-deepseek-main:
-    baseUrl: https://api.deepseek.com/anthropic
-    api: anthropic-completions
+    baseUrl: http://127.0.0.1:8787 # Headroom proxy
+    api: anthropic-messages
     apiKey: REMOTE_DEEPSEEK_MAIN_API_KEY
     models:
       - id: deepseek-v4-pro
