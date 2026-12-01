@@ -21,6 +21,8 @@ $TOOLS = @(
     "terraform"
     "terragrunt"
     "velero_cli"
+    "uv"
+    "headroom"
 )
 
 $toolScripts = @{
@@ -41,6 +43,8 @@ $toolScripts = @{
     terraform      = "install_terraform.ps1"
     terragrunt     = "install_terragrunt.ps1"
     velero_cli     = "install_velero_cli.ps1"
+    uv             = "install_uv.ps1"
+    headroom       = "install_headroom.ps1"
 }
 
 function Test-IsAdministrator {

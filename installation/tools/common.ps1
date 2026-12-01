@@ -20,6 +20,7 @@ function Get-WinGetPackageVersion {
         "JanDeDobbeleer.OhMyPosh" = "OH_MY_POSH"
         "junegunn.fzf"           = "FZF"
         "RubyInstallerTeam.Ruby.3.4" = "RUBY"
+        "astral-sh.uv"          = "UV"
     }
 
     if (-not $versionKeys.ContainsKey($PackageId)) {
