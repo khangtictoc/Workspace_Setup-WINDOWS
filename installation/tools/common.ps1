@@ -19,6 +19,7 @@ function Get-WinGetPackageVersion {
         "Gruntwork.Terragrunt" = "TERRAGRUNT"
         "JanDeDobbeleer.OhMyPosh" = "OH_MY_POSH"
         "junegunn.fzf"           = "FZF"
+        "RubyInstallerTeam.Ruby.3.4" = "RUBY"
     }
 
     if (-not $versionKeys.ContainsKey($PackageId)) {

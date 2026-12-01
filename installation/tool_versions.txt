@@ -1,4 +1,5 @@
-# Leave a value empty to install the latest version.
+# Leave empty to install the 'latest' version.
+
 AWS_CLI=""
 AZ_CLI=""
 GIT=""
@@ -11,3 +12,4 @@ TERRAFORM=""
 TERRAGRUNT=""
 OH_MY_POSH=""
 FZF=""
+RUBY=""
