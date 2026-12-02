@@ -6,8 +6,10 @@
 
 providers:
   remote-deepseek-main:
+    # Set ANTHROPIC_TARGET_API_URL=https://api.deepseek.com/anthropic
     baseUrl: http://127.0.0.1:8787 # Headroom proxy
     api: anthropic-messages
     apiKey: REMOTE_DEEPSEEK_MAIN_API_KEY
     models:
       - id: deepseek-v4-pro
+      - id: deepseek-flash

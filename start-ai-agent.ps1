@@ -1,3 +1,18 @@
+# OMP Configuration
+
+function Configure-Omp {
+    $configScript = Join-Path $PSScriptRoot "script\omp-config.ps1"
+
+    if (-not (Test-Path -LiteralPath $configScript -PathType Leaf)) {
+        throw "OMP configuration script was not found: $configScript"
+    }
+
+    & $configScript
+    if ($LASTEXITCODE -ne 0) {
+        throw "OMP configuration failed with exit code $LASTEXITCODE."
+    }
+}
+
 # Model Configuration
 
 function Copy-ModelConfiguration {
@@ -36,12 +51,13 @@ function Main {
     $destination = Join-Path $HOME ".omp\agent\models.yml"
 
     try {
+        Configure-Omp
         Copy-ModelConfiguration `
             -SourcePath $source `
             -DestinationPath $destination
     }
     catch {
-        Write-Error "Failed to update model configuration: $($_.Exception.Message)"
+        Write-Error "Failed to update OMP configuration: $($_.Exception.Message)"
         exit 1
     }
 }
