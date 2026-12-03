@@ -4,8 +4,9 @@
 # Calls script/export-vscode-profile.ps1.
 
 $ErrorActionPreference = "Stop"
+$RepoRoot = Split-Path $PSScriptRoot -Parent
 
-$exportScript = Join-Path $PSScriptRoot "script\export-vscode-profile.ps1"
+$exportScript = Join-Path $RepoRoot "script\export-vscode-profile.ps1"
 
 if (-not (Test-Path -LiteralPath $exportScript -PathType Leaf)) {
     throw "Missing '$exportScript'."

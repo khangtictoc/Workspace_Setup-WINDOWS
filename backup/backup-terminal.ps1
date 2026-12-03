@@ -11,17 +11,18 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$RepoRoot = Split-Path $PSScriptRoot -Parent
 
 if (-not $Source) {
     $Source = Join-Path $env:LOCALAPPDATA "Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
 }
 
 if (-not $BootstrapTarget) {
-    $BootstrapTarget = Join-Path $PSScriptRoot "configuration\Window Terminal Settings\settings.json"
+    $BootstrapTarget = Join-Path $RepoRoot "configuration\Window Terminal Settings\settings.json"
 }
 
 if (-not $WorkspaceTarget) {
-    $workspaceRoot = Join-Path (Split-Path $PSScriptRoot -Parent) "6. Workspace GENERAL"
+    $workspaceRoot = Join-Path (Split-Path $RepoRoot -Parent) "6. Workspace GENERAL"
     $WorkspaceTarget = Join-Path $workspaceRoot "windows-terminal\config\settings.json"
 }
 

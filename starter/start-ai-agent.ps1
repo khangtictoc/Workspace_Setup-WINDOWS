@@ -1,7 +1,9 @@
+$RepoRoot = Split-Path $PSScriptRoot -Parent
+
 # OMP Configuration
 
 function Configure-Omp {
-    $configScript = Join-Path $PSScriptRoot "script\omp-config.ps1"
+    $configScript = Join-Path $RepoRoot "script\omp-config.ps1"
 
     if (-not (Test-Path -LiteralPath $configScript -PathType Leaf)) {
         throw "OMP configuration script was not found: $configScript"
@@ -47,7 +49,7 @@ function Copy-ModelConfiguration {
 function Main {
     Write-Host "=== Start AI Agent Set up ===" -ForegroundColor Cyan
 
-    $source = Join-Path $PSScriptRoot ".omp\agent\models.yaml"
+    $source = Join-Path $RepoRoot ".omp\agent\models.yaml"
     $destination = Join-Path $HOME ".omp\agent\models.yml"
 
     try {

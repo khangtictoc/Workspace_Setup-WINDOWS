@@ -3,19 +3,20 @@
 # ================================================================
 # PowerShell prompt + startup configuration.
 #
-# Prerequisites — install these FIRST (via start-tools.ps1, which runs
+# Prerequisites — install these FIRST (via starter\start-tools.ps1, which runs
 # the matching installer in installation\tools):
 #   - oh-my-posh  -> installation\tools\install_ohmyposh.ps1
 #   - fastfetch   -> installation\tools\install_fastfetch.ps1
 #
 # This script then installs fzf + PSReadLine + PSFzf, downloads the
 # Oh My Posh theme and the fastfetch config/ASCII art, registers command
-# completions (kubectl, helm, aws, az), and writes the managed blocks
-# into the PowerShell profile.
+# completions (kubectl, helm, aws, az), imports the Windows Terminal
+# settings, and writes the managed blocks into the PowerShell profile.
 # ================================================================
 
 $ErrorActionPreference = "Stop"
-$toolsDirectory = Join-Path $PSScriptRoot "installation\tools"
+$RepoRoot = Split-Path $PSScriptRoot -Parent
+$toolsDirectory = Join-Path $RepoRoot "installation\tools"
 . (Join-Path $toolsDirectory "common.ps1")
 
 $FastfetchRepoBaseUrl = "https://raw.githubusercontent.com/khangtictoc/DevOps-Tools-Installation-Scripts/main/linux/installation/terminal/ui/startup/fastfetch"
@@ -305,18 +306,50 @@ if (Get-Command az -ErrorAction SilentlyContinue) {
     Write-Host "Updated PowerShell profile with command completions: $profilePath" -ForegroundColor Green
 }
 
+function Set-WindowsTerminalSettings {
+    $workspaceRoot = Join-Path (Split-Path $RepoRoot -Parent) "6. Workspace GENERAL"
+    $sourcePath = Join-Path $workspaceRoot "windows-terminal\config\settings.json"
+    $targetPath = Join-Path $env:LOCALAPPDATA "Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+
+    if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+        Write-Warning "Windows Terminal settings source was not found at '$sourcePath'; skipping terminal settings import."
+        return
+    }
+
+    if (Get-Process -Name WindowsTerminal -ErrorAction SilentlyContinue) {
+        Write-Warning "Windows Terminal is running. It reloads settings.json live; close it first if you have unsaved settings edits."
+    }
+
+    $content = [System.IO.File]::ReadAllText($sourcePath)
+    $directory = Split-Path -Parent $targetPath
+    New-Item -ItemType Directory -Path $directory -Force | Out-Null
+
+    if (Test-Path -LiteralPath $targetPath -PathType Leaf) {
+        $backup = "$targetPath.bak-$(Get-Date -Format 'yyyyMMdd-HHmmss-fff')"
+        Copy-Item -LiteralPath $targetPath -Destination $backup -Force
+        Write-Host "Existing Windows Terminal settings backed up to '$backup'."
+    }
+
+    [System.IO.File]::WriteAllText(
+        $targetPath,
+        $content,
+        (New-Object System.Text.UTF8Encoding($false))
+    )
+    Write-Host "Imported Windows Terminal settings to '$targetPath'." -ForegroundColor Green
+}
+
 function Main {
-    Write-Host "=== Configure PowerShell (Oh My Posh + fastfetch) ===" -ForegroundColor Cyan
+    Write-Host "=== Configure PowerShell + Windows Terminal ===" -ForegroundColor Cyan
 
     Update-ProcessPath
 
     if (-not (Get-Command oh-my-posh.exe -ErrorAction SilentlyContinue)) {
-        throw "Oh My Posh is not installed. Run 'installation\tools\install_ohmyposh.ps1' (or start-tools.ps1) first."
+        throw "Oh My Posh is not installed. Run 'installation\tools\install_ohmyposh.ps1' (or starter\start-tools.ps1) first."
     }
     Write-Host "Oh My Posh is already installed."
 
     if (-not (Get-Command fastfetch.exe -ErrorAction SilentlyContinue)) {
-        throw "fastfetch is not installed. Run 'installation\tools\install_fastfetch.ps1' (or start-tools.ps1) first."
+        throw "fastfetch is not installed. Run 'installation\tools\install_fastfetch.ps1' (or starter\start-tools.ps1) first."
     }
     Write-Host "fastfetch is already installed."
 
@@ -354,6 +387,7 @@ function Main {
     Set-PowerShellProfile -ThemePath $themePath -ConfigureOhMyPosh $themeAvailable
     Set-CompletionsProfile
     Set-FastfetchProfile
+    Set-WindowsTerminalSettings
 
     Write-Host ""
     Write-Host "PowerShell startup configured: Oh My Posh prompt + fastfetch ASCII art." -ForegroundColor Green

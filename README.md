@@ -1,13 +1,77 @@
 # AI-Bootstrap
 
-## Windows setup
+Bootstrap and configure a fresh Windows machine: install CLI tools, set up
+PowerShell + Windows Terminal + VS Code, and import dotfiles.
 
-- Run [start-tools.ps1](./start-tools.ps1) to install the selected Windows tools.
-- Run [start-fonts.ps1](./start-fonts.ps1) separately to install fonts for the current user.
-- Install Oh My Posh and fastfetch via `start-tools.ps1` (it runs `installation\tools\install_ohmyposh.ps1` and `install_fastfetch.ps1`), then run [start-powershell.ps1](./start-powershell.ps1) to configure the PowerShell prompt + startup (Oh My Posh theme, fastfetch ASCII art, fzf/PSReadLine/PSFzf).
-- Run [start-aliases.ps1](./start-aliases.ps1) to convert aliases directly from the configured raw GitHub URLs and register them for new PowerShell sessions. The raw alias files are not saved locally.
-- Run [start-vscode-settings.ps1](./start-vscode-settings.ps1) to download the shared VS Code user settings from the raw GitHub URL and overwrite the default profile (`%APPDATA%\Code\User\settings.json`) and every named profile. `-DryRun` lists the targets without writing.
-- Run [backup-vscode.ps1](./backup-vscode.ps1) to push a VS Code profile (settings, keybindings, tasks, snippets, extension list) to the profile gist in VS Code's native `.code-profile` format. It calls [script/export-vscode-profile.ps1](./script/export-vscode-profile.ps1).
-- Run [script/import-vscode-profile.ps1](./script/import-vscode-profile.ps1) on a new computer to recreate that profile from the gist and install its extensions. Use `-SkipExtensions` to skip installs and `-DryRun` to preview.
-- Run [backup-terminal.ps1](./backup-terminal.ps1) to copy Windows Terminal `settings.json` into `configuration/Window Terminal Settings/` and the `6. Workspace GENERAL` repo. Run [import-terminal.ps1](./import-terminal.ps1) on a new computer to restore it (overwrites with a timestamped backup).
-- See [installation/README.md](./installation/README.md) for tool selection and version pinning.
+## Prerequisites
+
+- Windows 10/11
+- Windows PowerShell 5.1 (built-in)
+- [winget](https://aka.ms/getwinget) (App Installer)
+- Internet access
+
+## Install from zero
+
+Run the scripts in this order. **`starter\start-tools.ps1` must run first.**
+
+### 1. Install tools (first)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\starter\start-tools.ps1
+```
+
+Installs the CLI tools via winget: `aws`, `az`, `git`, `gh`, `kubectl`, `helm`,
+`k9s`, `terraform`, `terragrunt`, `nodejs`, `uv`, `oh-my-posh`, `fastfetch`, and more.
+Versions are pinned in `installation\tool_versions.txt`; leave a value empty for
+"latest". Each installer is idempotent.
+
+### 2. Configure the machine (any order)
+
+```powershell
+# PowerShell prompt (Oh My Posh) + fastfetch + command completions + Windows Terminal settings
+powershell -ExecutionPolicy Bypass -File .\starter\start-powershell.ps1
+
+# Restore the VS Code profile from the GitHub gist (creates profile + installs extensions)
+powershell -ExecutionPolicy Bypass -File .\starter\start-vscode.ps1
+
+# Convert remote shell aliases into the PowerShell profile
+powershell -ExecutionPolicy Bypass -File .\starter\start-aliases.ps1
+
+# OMP configuration + model configuration
+powershell -ExecutionPolicy Bypass -File .\starter\start-ai-agent.ps1
+```
+
+`start-powershell.ps1` and `start-vscode.ps1` pull config from the sibling
+`6. Workspace GENERAL` repo and/or a GitHub gist, so clone/point that repo too
+(or accept the warnings if it's absent).
+
+### 3. (Optional) Snapshot an existing machine
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\backup\backup-vscode.ps1      # VS Code profile -> gist
+powershell -ExecutionPolicy Bypass -File .\backup\backup-terminal.ps1    # Windows Terminal settings -> repos
+```
+
+## Layout
+
+| Path | Purpose |
+|------|---------|
+| `starter/start-tools.ps1` | Installs CLI tools. Picks from the `$TOOLS` array; each tool maps to an installer in `installation/tools/`. |
+| `starter/start-powershell.ps1` | Configures the PowerShell prompt (Oh My Posh) + fastfetch + command completions + Windows Terminal settings. |
+| `starter/start-vscode.ps1` | Restores the VS Code profile from the remote gist [`b647ab8c220c5d39f23f41737a7ea8f1`](https://gist.github.com/khangtictoc/b647ab8c220c5d39f23f41737a7ea8f1) (creates the profile + installs extensions). |
+| `starter/start-aliases.ps1` | Converts shell aliases fetched from the [`Productive-Workspace-Set-Up`](https://github.com/khangtictoc/Productive-Workspace-Set-Up) repo into the PowerShell profile. |
+| `starter/start-ai-agent.ps1` | Applies OMP config + model config. |
+| `backup/backup-vscode.ps1` | Exports the VS Code profile to the remote gist (reverse of `start-vscode.ps1`). |
+| `backup/backup-terminal.ps1` | Copies Windows Terminal `settings.json` into `configuration/` and the `6. Workspace GENERAL` repo. |
+| `installation/tools/` | winget installers (`install_*.ps1`) + shared helpers (`common.ps1`). |
+| `installation/tool_versions.txt` | winget version pinning (`KEY="x.y.z"`, empty = latest). |
+| `script/` | Library scripts (VS Code profile export/import, OMP config, proxies). |
+| `configuration/` | App config files (Windows Terminal, Rainmeter, Windhawk, custom CSS). |
+
+Notes:
+
+- **Aliases** are not stored here — `start-aliases.ps1` pulls them live from raw GitHub URLs in `Productive-Workspace-Set-Up`.
+- **Tools** are chosen by the `$TOOLS` array in `start-tools.ps1`; each entry selects a `installation/tools/install_*.ps1` script.
+- **VS Code profile** is configured from the remote gist `b647ab8c220c5d39f23f41737a7ea8f1`.
+
+See `.claude/CLAUDE.md` for conventions and gotchas.

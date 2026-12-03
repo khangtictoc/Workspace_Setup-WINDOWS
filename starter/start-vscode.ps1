@@ -4,8 +4,9 @@
 # Calls script/import-vscode-profile.ps1.
 
 $ErrorActionPreference = "Stop"
+$RepoRoot = Split-Path $PSScriptRoot -Parent
 
-$importScript = Join-Path $PSScriptRoot "script\import-vscode-profile.ps1"
+$importScript = Join-Path $RepoRoot "script\import-vscode-profile.ps1"
 
 if (-not (Test-Path -LiteralPath $importScript -PathType Leaf)) {
     throw "Missing '$importScript'."
