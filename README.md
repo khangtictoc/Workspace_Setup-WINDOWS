@@ -4,7 +4,7 @@
 
 - Run [start-tools.ps1](./start-tools.ps1) to install the selected Windows tools.
 - Run [start-fonts.ps1](./start-fonts.ps1) separately to install fonts for the current user.
-- Install Oh My Posh via `start-tools.ps1` (it runs `installation\tools\install_ohmyposh.ps1`), then run [start-omposh.ps1](./start-omposh.ps1) to install fzf + PowerShell modules (PSReadLine, PSFzf), download the theme, and configure the prompt in the PowerShell profile.
+- Install Oh My Posh and fastfetch via `start-tools.ps1` (it runs `installation\tools\install_ohmyposh.ps1` and `install_fastfetch.ps1`), then run [start-powershell.ps1](./start-powershell.ps1) to configure the PowerShell prompt + startup (Oh My Posh theme, fastfetch ASCII art, fzf/PSReadLine/PSFzf).
 - Run [start-aliases.ps1](./start-aliases.ps1) to convert aliases directly from the configured raw GitHub URLs and register them for new PowerShell sessions. The raw alias files are not saved locally.
 - Run [start-vscode-settings.ps1](./start-vscode-settings.ps1) to download the shared VS Code user settings from the raw GitHub URL and overwrite the default profile (`%APPDATA%\Code\User\settings.json`) and every named profile. `-DryRun` lists the targets without writing.
 - Run [backup-vscode.ps1](./backup-vscode.ps1) to push a VS Code profile (settings, keybindings, tasks, snippets, extension list) to the profile gist in VS Code's native `.code-profile` format. It calls [script/export-vscode-profile.ps1](./script/export-vscode-profile.ps1).

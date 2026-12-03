@@ -21,6 +21,7 @@ function Get-WinGetPackageVersion {
         "junegunn.fzf"           = "FZF"
         "RubyInstallerTeam.Ruby.3.4" = "RUBY"
         "astral-sh.uv"          = "UV"
+        "Fastfetch-cli.Fastfetch" = "FASTFETCH"
     }
 
     if (-not $versionKeys.ContainsKey($PackageId)) {
