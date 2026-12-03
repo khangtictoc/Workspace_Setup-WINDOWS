@@ -9,4 +9,5 @@
 - Run [start-vscode-settings.ps1](./start-vscode-settings.ps1) to download the shared VS Code user settings from the raw GitHub URL and overwrite the default profile (`%APPDATA%\Code\User\settings.json`) and every named profile. `-DryRun` lists the targets without writing.
 - Run [backup-vscode.ps1](./backup-vscode.ps1) to push a VS Code profile (settings, keybindings, tasks, snippets, extension list) to the profile gist in VS Code's native `.code-profile` format. It calls [script/export-vscode-profile.ps1](./script/export-vscode-profile.ps1).
 - Run [script/import-vscode-profile.ps1](./script/import-vscode-profile.ps1) on a new computer to recreate that profile from the gist and install its extensions. Use `-SkipExtensions` to skip installs and `-DryRun` to preview.
+- Run [backup-terminal.ps1](./backup-terminal.ps1) to copy Windows Terminal `settings.json` into `configuration/Window Terminal Settings/` and the `6. Workspace GENERAL` repo. Run [import-terminal.ps1](./import-terminal.ps1) on a new computer to restore it (overwrites with a timestamped backup).
 - See [installation/README.md](./installation/README.md) for tool selection and version pinning.
