@@ -139,11 +139,10 @@ try {
     Update-ProcessPath
 
     if (-not (Get-Command oh-my-posh.exe -ErrorAction SilentlyContinue)) {
-        Install-WinGetPackage -PackageId "JanDeDobbeleer.OhMyPosh" -Name "Oh My Posh"
+        throw "Oh My Posh is not installed. Run 'installation\tools\install_ohmyposh.ps1' (or start-tools.ps1) first."
     }
-    else {
-        Write-Host "Oh My Posh is already installed."
-    }
+
+    Write-Host "Oh My Posh is already installed."
 
     if (-not (Get-Command fzf.exe -ErrorAction SilentlyContinue)) {
         Install-WinGetPackage -PackageId "junegunn.fzf" -Name "fzf"
