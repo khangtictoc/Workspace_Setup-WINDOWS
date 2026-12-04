@@ -21,11 +21,13 @@ $TOOLS = @(
     "kubectl"
     "kubectl_plugins"
     "nodejs"
+    "caveman"
     "terraform"
     "terragrunt"
     "velero_cli"
     "uv"
     "headroom"
+    "herdr"
 )
 
 $toolScripts = @{
@@ -45,11 +47,13 @@ $toolScripts = @{
     kubectl        = "install_kubectl.ps1"
     kubectl_plugins = "install_kubectl_plugins.ps1"
     nodejs         = "install_nodejs.ps1"
+    caveman        = "install_caveman.ps1"
     terraform      = "install_terraform.ps1"
     terragrunt     = "install_terragrunt.ps1"
     velero_cli     = "install_velero_cli.ps1"
     uv             = "install_uv.ps1"
     headroom       = "install_headroom.ps1"
+    herdr          = "install_herdr.ps1"
 }
 
 function Test-IsAdministrator {
