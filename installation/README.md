@@ -2,7 +2,9 @@
 
 Run `..\starter\start-tools.ps1` with Windows PowerShell 5.1. Edit the `$TOOLS` array near the top of that root-level script to choose which tools to install. Each tool has a corresponding script in `tools\`.
 
-The setup uses winget for AWS CLI, Azure CLI, Git, GitHub CLI, Helm, k9s, kubectl, Node.js LTS, Terraform, and Terragrunt. Set a version for any of these in `tool_versions.txt`, for example `AWS_CLI="2.42.5"`. An empty value such as `AWS_CLI=""` installs the latest version. The shared winget helper reads this file, so the individual tool installers do not need version-specific edits. If winget detects a package but reports that no applicable upgrade is available, the setup warns and keeps the existing installation; other winget errors still stop setup. Winget can only install versions available in its configured source.
+The setup uses winget for AWS CLI, Azure CLI, Git, GitHub CLI, Helm, k9s, kubectl, Node.js LTS, Notion CLI (`ntn`), Terraform, and Terragrunt. Set a version for any of these in `tool_versions.txt`, for example `AWS_CLI="2.42.5"`. An empty value such as `AWS_CLI=""` installs the latest version. The shared winget helper reads this file, so the individual tool installers do not need version-specific edits. If winget detects a package but reports that no applicable upgrade is available, the setup warns and keeps the existing installation; other winget errors still stop setup. Winget can only install versions available in its configured source.
+
+Notion CLI is installed from the `Notion.ntn` winget package (Windows x64 only). Select `notion_cli` in `$TOOLS` to run it; set the version with `NOTION_CLI` in `tool_versions.txt`. After installation, run `ntn login` to connect a Notion workspace.
 
 OMP is installed separately using the PowerShell installer published at `https://omp.sh/install.ps1`. Select `omp` in `$TOOLS` to run it; the installer is skipped when the `omp` command is already available.
 

@@ -20,8 +20,9 @@ Run the scripts in this order. **`starter\start-tools.ps1` must run first.**
 powershell -ExecutionPolicy Bypass -File .\starter\start-tools.ps1
 ```
 
-Installs the CLI tools via winget: `aws`, `az`, `git`, `gh`, `kubectl`, `helm`,
-`k9s`, `terraform`, `terragrunt`, `nodejs`, `uv`, `oh-my-posh`, `fastfetch`, and more.
+Installs the CLI tools via winget: `aws`, `az`, `git`, `gh`, `ntn` (Notion CLI),
+`kubectl`, `helm`, `k9s`, `terraform`, `terragrunt`, `nodejs`, `uv`, `oh-my-posh`,
+`fastfetch`, and more.
 Versions are pinned in `installation\tool_versions.txt`; leave a value empty for
 "latest". Each installer is idempotent.
 

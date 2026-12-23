@@ -15,6 +15,7 @@ function Get-WinGetPackageVersion {
         "Derailed.k9s"        = "K9S"
         "Kubernetes.kubectl"  = "KUBECTL"
         "OpenJS.NodeJS.LTS"   = "NODEJS"
+        "Notion.ntn"           = "NOTION_CLI"
         "Hashicorp.Terraform" = "TERRAFORM"
         "Gruntwork.Terragrunt" = "TERRAGRUNT"
         "JanDeDobbeleer.OhMyPosh" = "OH_MY_POSH"
