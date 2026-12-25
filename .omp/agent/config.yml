@@ -16,3 +16,6 @@ browser:
   headless: false
 update:
   auto: false
+display:
+  toolActivity: concise
+hideThinkingBlock: true
