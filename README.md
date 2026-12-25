@@ -38,7 +38,7 @@ powershell -ExecutionPolicy Bypass -File .\starter\start-vscode.ps1
 # Convert remote shell aliases into the PowerShell profile
 powershell -ExecutionPolicy Bypass -File .\starter\start-aliases.ps1
 
-# OMP configuration + model configuration
+# Restore OMP user config from .omp\agent (config.yml, models.yml)
 powershell -ExecutionPolicy Bypass -File .\starter\start-ai-agent.ps1
 ```
 
@@ -49,8 +49,9 @@ powershell -ExecutionPolicy Bypass -File .\starter\start-ai-agent.ps1
 ### 3. (Optional) Snapshot an existing machine
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\backup\backup-vscode.ps1      # VS Code profile -> gist
-powershell -ExecutionPolicy Bypass -File .\backup\backup-terminal.ps1    # Windows Terminal settings -> repos
+powershell -ExecutionPolicy Bypass -File .\script\backup-vscode.ps1                              # VS Code profile -> gist
+powershell -ExecutionPolicy Bypass -File .\.omp\skills\backup-terminal\backup-terminal.ps1        # Windows Terminal settings -> repos
+powershell -ExecutionPolicy Bypass -File .\.omp\skills\backup-omp\backup-omp.ps1                  # OMP config.yml -> .omp/agent
 ```
 
 ## Layout
@@ -61,12 +62,13 @@ powershell -ExecutionPolicy Bypass -File .\backup\backup-terminal.ps1    # Windo
 | `starter/start-powershell.ps1` | Configures the PowerShell prompt (Oh My Posh) + fastfetch + command completions + Windows Terminal settings. |
 | `starter/start-vscode.ps1` | Restores the VS Code profile from the remote gist [`b647ab8c220c5d39f23f41737a7ea8f1`](https://gist.github.com/khangtictoc/b647ab8c220c5d39f23f41737a7ea8f1) (creates the profile + installs extensions). |
 | `starter/start-aliases.ps1` | Converts shell aliases fetched from the [`Productive-Workspace-Set-Up`](https://github.com/khangtictoc/Productive-Workspace-Set-Up) repo into the PowerShell profile. |
-| `starter/start-ai-agent.ps1` | Applies OMP config + model config. |
-| `backup/backup-vscode.ps1` | Exports the VS Code profile to the remote gist (reverse of `start-vscode.ps1`). |
-| `backup/backup-terminal.ps1` | Copies Windows Terminal `settings.json` into `configuration/` and the `6. Workspace GENERAL` repo. |
+| `starter/start-ai-agent.ps1` | Restores the OMP user config snapshot from `.omp/agent/` into `~/.omp/agent/`. |
+| `script/backup-vscode.ps1` | Exports the VS Code profile to the remote gist (reverse of `start-vscode.ps1`). |
+| `.omp/skills/backup-terminal/` | OMP skill + `backup-terminal.ps1`: copies Windows Terminal `settings.json` into `configuration/` and the `6. Workspace GENERAL` repo. |
+| `.omp/skills/backup-omp/` | OMP skill + `backup-omp.ps1`: copies OMP user `config.yml` from `~/.omp/agent/` into `.omp/agent/`. |
 | `installation/tools/` | winget installers (`install_*.ps1`) + shared helpers (`common.ps1`). |
 | `installation/tool_versions.txt` | winget version pinning (`KEY="x.y.z"`, empty = latest). |
-| `script/` | Library scripts (VS Code profile export/import, OMP config, proxies). |
+| `script/` | Library scripts: VS Code profile export/import, `backup-vscode.ps1`, dev team setup, proxies. |
 | `configuration/` | App config files (Windows Terminal, Rainmeter, Windhawk, custom CSS). |
 
 Notes:

@@ -15,11 +15,12 @@ VS Code and Windows Terminal configs served via raw GitHub.
 ## Layout
 
 - `starter/` — "apply" scripts, run once on a new machine (`start-*.ps1`).
-- `backup/` — "snapshot" scripts, run on an existing machine to push config back (`backup-*.ps1`).
+- `script/` — library scripts: VS Code profile export/import, `backup-vscode.ps1`, dev team setup, proxies, repo clone.
+- `.omp/skills/` — OMP project skills, each with `SKILL.md` + bundled scripts (`backup-omp`, `backup-terminal`).
 - `installation/tools/` — winget installers (`install_*.ps1`) + `common.ps1` helpers.
 - `installation/tool_versions.txt` — winget version pinning (`KEY="x.y.z"`).
-- `script/` — library scripts (VS Code profile export/import, OMP config, proxies, repo clone).
 - `configuration/` — app config files (Windows Terminal, Rainmeter, Windhawk, custom CSS).
+- `.omp/agent/` — OMP user config snapshot (`config.yml`, `models.yml`), restored to `~/.omp/agent/` by `start-ai-agent.ps1`.
 - `skills/`, `.omp/` — misc config/assets.
 
 ## Install-from-zero order (important)
@@ -29,16 +30,19 @@ VS Code and Windows Terminal configs served via raw GitHub.
    - `start-powershell.ps1` — Oh My Posh prompt + fastfetch + command completions + Windows Terminal settings.
    - `start-vscode.ps1` — restore the VS Code profile from the gist.
    - `start-aliases.ps1` — convert remote shell aliases into the PowerShell profile.
-   - `start-ai-agent.ps1` — OMP config + model config.
-3. `backup\*.ps1` to snapshot the current machine back to the repos.
+   - `start-ai-agent.ps1` — restore OMP user config from `.omp/agent/` into `~/.omp/agent/`.
+3. Snapshot current machine back to the repos: OMP skills `backup-omp` / `backup-terminal` (scripts under `.omp\skills\`), or `script\backup-vscode.ps1`.
 
 ## Conventions
 
 - PowerShell 5.1 (`#requires -Version 5.1`), `$ErrorActionPreference = "Stop"`.
-- Scripts in `starter/` / `backup/` live one level below the repo root and MUST
-  compute the repo root once at the top:
+- Scripts in `starter/` live one level below the repo root; skill-bundled scripts in
+  `.omp/skills/<name>/` live three levels below. Both MUST compute the repo root once at the top:
   ```powershell
+  # starter/
   $RepoRoot = Split-Path $PSScriptRoot -Parent
+  # .omp/skills/<name>/
+  $RepoRoot = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
   ```
   then reference root resources via `$RepoRoot\...` (e.g.
   `Join-Path $RepoRoot "installation\tools"`). Do NOT use `$PSScriptRoot`
