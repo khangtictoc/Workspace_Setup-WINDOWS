@@ -4,6 +4,30 @@ Run `..\starter\start-tools.ps1` with Windows PowerShell 5.1. Edit the `$TOOLS` 
 
 The setup uses winget for AWS CLI, Azure CLI, Git, GitHub CLI, Helm, k9s, kubectl, Node.js LTS, Notion CLI (`ntn`), Terraform, and Terragrunt. Set a version for any of these in `tool_versions.txt`, for example `AWS_CLI="2.42.5"`. An empty value such as `AWS_CLI=""` installs the latest version. The shared winget helper reads this file, so the individual tool installers do not need version-specific edits. If winget detects a package but reports that no applicable upgrade is available, the setup warns and keeps the existing installation; other winget errors still stop setup. Winget can only install versions available in its configured source.
 
+Desktop apps are installed the same way from the `DESKTOP TOOLS` section of `$TOOLS` in `start-tools.ps1`:
+
+| Tool | `$TOOLS` entry | winget package |
+|------|----------------|----------------|
+| Discord | `discord` | `Discord.Discord` |
+| OBS Studio | `obs` | `OBSProject.OBSStudio` |
+| Google Chrome | `chrome` | `Google.Chrome` |
+| Steam | `steam` | `Valve.Steam` |
+| Telegram Desktop | `telegram` | `Telegram.TelegramDesktop` |
+| Notion | `notion` | `Notion.Notion` |
+| Visual Studio Code | `vscode` | `Microsoft.VisualStudioCode` |
+| Stremio | `stremio` | `Stremio.Stremio` |
+| TreeSize Free | `treesize` | `JAMSoftware.TreeSize.Free` |
+| Thunderbird | `thunderbird` | `Mozilla.Thunderbird` |
+| PowerToys | `powertoys` | `Microsoft.PowerToys` |
+| VLC | `vlc` | `VideoLAN.VLC` |
+| WinRAR | `winrar` | `RARLab.WinRAR` |
+| Zalo | `zalo` | `VNGCorp.Zalo` |
+| qBittorrent | `qbittorrent` | `qBittorrent.qBittorrent` |
+
+FFmpeg (`ffmpeg`) is in the `DEV TOOLS` section and installs from `Gyan.FFmpeg`.
+
+Machine-wide installers (Chrome, OBS, VLC, WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC elevation. Run `start-tools.ps1` from an elevated PowerShell to install without per-app prompts. Signing in and app configuration (Discord, Steam, Telegram, Notion, Chrome, Thunderbird, Zalo, qBittorrent, Stremio addons) remain manual after installation.
+
 Notion CLI is installed from the `Notion.ntn` winget package (Windows x64 only). Select `notion_cli` in `$TOOLS` to run it; set the version with `NOTION_CLI` in `tool_versions.txt`. After installation, run `ntn login` to connect a Notion workspace.
 
 OMP is installed separately using the PowerShell installer published at `https://omp.sh/install.ps1`. Select `omp` in `$TOOLS` to run it; the installer is skipped when the `omp` command is already available.

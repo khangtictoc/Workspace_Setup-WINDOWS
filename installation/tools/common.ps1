@@ -23,6 +23,22 @@ function Get-WinGetPackageVersion {
         "RubyInstallerTeam.Ruby.3.4" = "RUBY"
         "astral-sh.uv"          = "UV"
         "Fastfetch-cli.Fastfetch" = "FASTFETCH"
+        "Gyan.FFmpeg"             = "FFMPEG"
+        "Discord.Discord"         = "DISCORD"
+        "OBSProject.OBSStudio"    = "OBS"
+        "Google.Chrome"           = "CHROME"
+        "Valve.Steam"             = "STEAM"
+        "Telegram.TelegramDesktop" = "TELEGRAM"
+        "Notion.Notion"           = "NOTION"
+        "Microsoft.VisualStudioCode" = "VSCODE"
+        "Stremio.Stremio"         = "STREMIO"
+        "JAMSoftware.TreeSize.Free" = "TREESIZE"
+        "Mozilla.Thunderbird"     = "THUNDERBIRD"
+        "Microsoft.PowerToys"     = "POWERTOYS"
+        "VideoLAN.VLC"            = "VLC"
+        "RARLab.WinRAR"           = "WINRAR"
+        "VNGCorp.Zalo"            = "ZALO"
+        "qBittorrent.qBittorrent" = "QBITTORRENT"
     }
 
     if (-not $versionKeys.ContainsKey($PackageId)) {

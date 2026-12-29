@@ -22,9 +22,13 @@ powershell -ExecutionPolicy Bypass -File .\starter\start-tools.ps1
 
 Installs the CLI tools via winget: `aws`, `az`, `git`, `gh`, `ntn` (Notion CLI),
 `kubectl`, `helm`, `k9s`, `terraform`, `terragrunt`, `nodejs`, `uv`, `oh-my-posh`,
-`fastfetch`, and more.
+`fastfetch`, `ffmpeg`, and more. Also installs desktop apps via winget: Discord,
+OBS Studio, Google Chrome, Steam, Telegram, Notion, VS Code, Stremio, TreeSize
+Free, Thunderbird, PowerToys, VLC, WinRAR, Zalo, and qBittorrent.
 Versions are pinned in `installation\tool_versions.txt`; leave a value empty for
-"latest". Each installer is idempotent.
+"latest". Each installer is idempotent. Some installers (Chrome, OBS, VLC,
+WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC elevation; run
+the script from an elevated PowerShell to avoid prompts.
 
 ### 2. Configure the machine (any order)
 
@@ -58,7 +62,7 @@ powershell -ExecutionPolicy Bypass -File .\.omp\skills\backup-omp\backup-omp.ps1
 
 | Path | Purpose |
 |------|---------|
-| `starter/start-tools.ps1` | Installs CLI tools. Picks from the `$TOOLS` array; each tool maps to an installer in `installation/tools/`. |
+| `starter/start-tools.ps1` | Installs CLI tools and desktop apps. Picks from the `$TOOLS` array; each tool maps to an installer in `installation/tools/`. |
 | `starter/start-powershell.ps1` | Configures the PowerShell prompt (Oh My Posh) + fastfetch + command completions + Windows Terminal settings. |
 | `starter/start-vscode.ps1` | Restores the VS Code profile from the remote gist [`b647ab8c220c5d39f23f41737a7ea8f1`](https://gist.github.com/khangtictoc/b647ab8c220c5d39f23f41737a7ea8f1) (creates the profile + installs extensions). |
 | `starter/start-aliases.ps1` | Converts shell aliases fetched from the [`Productive-Workspace-Set-Up`](https://github.com/khangtictoc/Productive-Workspace-Set-Up) repo into the PowerShell profile. |

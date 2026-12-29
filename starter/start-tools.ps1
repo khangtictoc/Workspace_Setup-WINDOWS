@@ -5,6 +5,7 @@ $RepoRoot = Split-Path $PSScriptRoot -Parent
 $toolScriptsDirectory = Join-Path $RepoRoot "installation\tools"
 
 $TOOLS = @(
+    # --- DEV TOOLS ---
     "aws_cli"
     "az_cli"
     "az_cli_extension"
@@ -29,6 +30,24 @@ $TOOLS = @(
     "uv"
     "headroom"
     "herdr"
+    "ffmpeg"
+
+    # --- DESKTOP TOOLS ---
+    "discord"
+    "obs"
+    "chrome"
+    "steam"
+    "telegram"
+    "notion"
+    "vscode"
+    "stremio"
+    "treesize"
+    "thunderbird"
+    "powertoys"
+    "vlc"
+    "winrar"
+    "zalo"
+    "qbittorrent"
 )
 
 $toolScripts = @{
@@ -56,6 +75,22 @@ $toolScripts = @{
     uv             = "install_uv.ps1"
     headroom       = "install_headroom.ps1"
     herdr          = "install_herdr.ps1"
+    ffmpeg         = "install_ffmpeg.ps1"
+    discord        = "install_discord.ps1"
+    obs            = "install_obs.ps1"
+    chrome         = "install_chrome.ps1"
+    steam          = "install_steam.ps1"
+    telegram       = "install_telegram.ps1"
+    notion         = "install_notion.ps1"
+    vscode         = "install_vscode.ps1"
+    stremio        = "install_stremio.ps1"
+    treesize       = "install_treesize.ps1"
+    thunderbird    = "install_thunderbird.ps1"
+    powertoys      = "install_powertoys.ps1"
+    vlc            = "install_vlc.ps1"
+    winrar         = "install_winrar.ps1"
+    zalo           = "install_zalo.ps1"
+    qbittorrent    = "install_qbittorrent.ps1"
 }
 
 function Test-IsAdministrator {
