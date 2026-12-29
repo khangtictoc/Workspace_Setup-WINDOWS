@@ -31,6 +31,10 @@
       "headers": {
         "Authorization": "Basic ${NOTION_BASIC_AUTH}"
       }
+    },
+    "comfy-mcp": {
+      "type": "stdio",
+      "command": "comfy-mcp"
     }
   }
 }
