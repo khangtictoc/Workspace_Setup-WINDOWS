@@ -9,6 +9,7 @@ Desktop apps are installed the same way from the `DESKTOP TOOLS` section of `$TO
 | Tool | `$TOOLS` entry | winget package |
 |------|----------------|----------------|
 | Discord | `discord` | `Discord.Discord` |
+| Docker Desktop | `docker_desktop` (commented out in `$TOOLS`) | `Docker.DockerDesktop` |
 | OBS Studio | `obs` | `OBSProject.OBSStudio` |
 | Google Chrome | `chrome` | `Google.Chrome` |
 | Steam | `steam` | `Valve.Steam` |
@@ -26,7 +27,7 @@ Desktop apps are installed the same way from the `DESKTOP TOOLS` section of `$TO
 
 FFmpeg (`ffmpeg`) is in the `DEV TOOLS` section and installs from `Gyan.FFmpeg`.
 
-Machine-wide installers (Chrome, OBS, VLC, WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC elevation. Run `start-tools.ps1` from an elevated PowerShell to install without per-app prompts. Signing in and app configuration (Discord, Steam, Telegram, Notion, Chrome, Thunderbird, Zalo, qBittorrent, Stremio addons) remain manual after installation.
+Docker Desktop is listed in the table but commented out in `$TOOLS`; uncomment `"docker_desktop"` to test or install it on its own. It needs administrator approval (UAC), WSL 2, and hardware virtualization; the installer may require a sign-out or restart before Docker runs. Machine-wide installers (Chrome, OBS, VLC, WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC elevation. Run `start-tools.ps1` from an elevated PowerShell to install without per-app prompts. Signing in and app configuration (Discord, Steam, Telegram, Notion, Chrome, Thunderbird, Zalo, qBittorrent, Stremio addons) remain manual after installation.
 
 Notion CLI is installed from the `Notion.ntn` winget package (Windows x64 only). Select `notion_cli` in `$TOOLS` to run it; set the version with `NOTION_CLI` in `tool_versions.txt`. After installation, run `ntn login` to connect a Notion workspace.
 

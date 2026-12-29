@@ -34,6 +34,7 @@ $TOOLS = @(
 
     # --- DESKTOP TOOLS ---
     "discord"
+    # "docker_desktop"  # disabled by default; test separately
     "obs"
     "chrome"
     "steam"
@@ -77,6 +78,7 @@ $toolScripts = @{
     herdr          = "install_herdr.ps1"
     ffmpeg         = "install_ffmpeg.ps1"
     discord        = "install_discord.ps1"
+    docker_desktop = "install_docker_desktop.ps1"
     obs            = "install_obs.ps1"
     chrome         = "install_chrome.ps1"
     steam          = "install_steam.ps1"

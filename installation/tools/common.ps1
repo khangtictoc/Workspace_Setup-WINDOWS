@@ -25,6 +25,7 @@ function Get-WinGetPackageVersion {
         "Fastfetch-cli.Fastfetch" = "FASTFETCH"
         "Gyan.FFmpeg"             = "FFMPEG"
         "Discord.Discord"         = "DISCORD"
+        "Docker.DockerDesktop"    = "DOCKER_DESKTOP"
         "OBSProject.OBSStudio"    = "OBS"
         "Google.Chrome"           = "CHROME"
         "Valve.Steam"             = "STEAM"

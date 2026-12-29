@@ -24,11 +24,13 @@ Installs the CLI tools via winget: `aws`, `az`, `git`, `gh`, `ntn` (Notion CLI),
 `kubectl`, `helm`, `k9s`, `terraform`, `terragrunt`, `nodejs`, `uv`, `oh-my-posh`,
 `fastfetch`, `ffmpeg`, and more. Also installs desktop apps via winget: Discord,
 OBS Studio, Google Chrome, Steam, Telegram, Notion, VS Code, Stremio, TreeSize
-Free, Thunderbird, PowerToys, VLC, WinRAR, Zalo, and qBittorrent.
+Free, Thunderbird, PowerToys, VLC, WinRAR, Zalo, and qBittorrent. Docker Desktop
+is included but commented out in `$TOOLS`; uncomment `"docker_desktop"` to
+install it separately.
 Versions are pinned in `installation\tool_versions.txt`; leave a value empty for
-"latest". Each installer is idempotent. Some installers (Chrome, OBS, VLC,
-WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC elevation; run
-the script from an elevated PowerShell to avoid prompts.
+"latest". Each installer is idempotent. Some installers (Docker Desktop, Chrome,
+OBS, VLC, WinRAR, TreeSize Free, Thunderbird, qBittorrent) prompt for UAC
+elevation; run the script from an elevated PowerShell to avoid prompts.
 
 ### 2. Configure the machine (any order)
 
